@@ -24,7 +24,7 @@
                 <li class="nav__item">
                     <a class="nav__link" href="./contacto.html">Contacto</a></li>
                 <li class="nav__item flex">
-                    <a class="nav__link nav__carrito" href="./carrito.html">Carrito<span class="nav__contador" id="contador-carrito">0</span></a>
+                    <a class="nav__link nav__carrito" href="./carrito.html">Carrito<span class="nav__contador" id="contador-carrito"></span></a>
                 </li>
             </ul>
         </nav>
@@ -47,8 +47,8 @@
                     </button>
                     -->
                 </div>
+
                 <!--LISTA DE ITEMS - COL IZQUIERDA-->
-               
                 <div class="section-carrito__lista" id="carrito-lista">
                     <!--
                     <article class="section-carrito__item">
@@ -61,65 +61,30 @@
                         </div>
 
                         <div class="section-carrito__pildora">
-                            <button class="section-carrito__btn-cant" type="button">-</button>
+                            <button class="section-carrito__btn-cant" type="button" id="btn-resta">-</button>
                             <span class="section-carrito__cant-actual">1</span>
-                            <button class="section-carrito__btn-cant" type="button">+</button>
+                            <button class="section-carrito__btn-cant" type="button" id="btn-suma>+</button>
                         </div>
 
-                        <p class="section-carrito__subtotal">$ 32.000</p>
-                        <button class="section-carrito__btn-eliminar" type="button">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </article>
-
-                    <article class="section-carrito__item">
-                        <img class="section-carrito__img" src="../img/remera_4.jpg" alt="Remera Oversize Cyber Hand">                    
-                        <div class="section-carrito__detalle">
-                            <p class="section-carrito__nombre">Remera Oversize Cyber Hand</p>
-                            <p class="section-carrito__precio-unitario">$ 32.000</p>
-                        </div>
-                        <div class="section-carrito__pildora">
-                            <button class="section-carrito__btn-cant" type="button">-</button>
-                            <span class="section-carrito__cant-actual">1</span>
-                            <button class="section-carrito__btn-cant" type="button">+</button>
-                        </div>
-                        <p class="section-carrito__subtotal">$ 32.000</p>
-                        <button class="section-carrito__btn-eliminar" type="button">
-                            <i class="fa-regular fa-trash-can"></i>
-                        </button>
-                    </article>
-
-                    <article class="section-carrito__item">
-                        <img class="section-carrito__img" src="../img/remera_4.jpg" alt="Remera Oversize Cyber Hand">                    
-                        <div class="section-carrito__detalle">
-                            <p class="section-carrito__nombre">Remera Oversize Cyber Hand</p>
-                            <p class="section-carrito__precio-unitario">$ 32.000</p>
-                        </div>
-                        <div class="section-carrito__pildora">
-                            <button class="section-carrito__btn-cant" type="button">-</button>
-                            <span class="section-carrito__cant-actual">1</span>
-                            <button class="section-carrito__btn-cant" type="button">+</button>
-                        </div>
                         <p class="section-carrito__subtotal">$ 32.000</p>
                         <button class="section-carrito__btn-eliminar" type="button">
                             <i class="fa-regular fa-trash-can"></i>
                         </button>
                     </article>
                     -->
+
                 </div>
             </div>
             
 
             <!--RESUMEN COL DERECHA-->
-            
-            
             <div class="section-carrito__resumen glass" id="carrito-resumen">
                 <h3 class="section-carrito__resumen-titulo">
                     RESUMEN DE<br>COMPRA
                 </h3>
                 <div class="section-carrito__total">
                     <span>Total</span>
-                    <span>$<span id="carrito-total">96.000</span></span>
+                    <span>$<span id="carrito-total">--</span></span>
                 </div>
                 <button class="btn btn--full-width" id="btn-finalizar-compra" type="button">
                     Finalizar compra<i class="fa-solid fa-arrow-right"></i>

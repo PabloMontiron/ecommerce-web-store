@@ -9,16 +9,49 @@ import {
     mostrarMensaje,
 } from "./ui.js";
 
+/**/
 export const agregarAlCarrito = (producto) => {
     const carrito = obtenerCarrito();
-    // agrego el prod al array del programa
-    carrito.push(producto);
-    // persisto los cambios enviando ese nuevo carrito al storage
+    
+    // devuelve true o undefined
+    const prodExistente = carrito.find((item) => item.id === producto.id);
+
+    if (prodExistente) {
+        prodExistente.cantidad = (prodExistente.cantidad || 1) + 1;
+    } else {
+        carrito.push({...producto, cantidad: 1});
+    }
+
     guardarCarrito(carrito);
-    // actualizo la cantidad 
     actualizarContador(carrito);
     mostrarMensaje("Se agrego el producto al carrito");
 };
+
+export const actualizarCantidad = (i,cant) => {
+    const carrito = obtenerCarrito();
+    const nuevaCant = (carrito[i].cantidad || 1) + cant;
+
+    if (nuevaCant <= 0) {
+        carrito.splice(i,1);
+    } else {
+        carrito[i].cantidad = nuevaCant;
+    }
+
+    // guardo los cambios
+    guardarCarrito(carrito);
+    // actualizo
+    actualizarContador(carrito);
+};
+
+export const calcularTotal = (carrito) => {
+    return carrito.reduce(
+        // callback , acum
+        (acum,prod) => acum + (prod.precio * (prod.cantidad || 1)) 
+        ,0
+    );
+};
+
+/**/
 
 export const eliminarProducto = (id) => {
     // lo trae del localStorage
@@ -49,3 +82,4 @@ export const vaciarCarrito = () => {
     }
     mostrarMensaje("Operación canacelada");
 };
+
