@@ -281,7 +281,8 @@ main {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    padding: 3rem;
+    padding: clamp(1.8rem,2.8vw,3rem);
+    /*padding: 3rem;*/
 }
 
 .section-inicio__btn {
@@ -314,22 +315,22 @@ main {
     padding: 1rem;
     overflow: hidden;
 
-    transition: background-color .4s, border-color .4s, box-shadow .4s, padding .4s;
+    transition: background-color .5s, border-color .5s, box-shadow .5s, backdrop-filter .5s, padding .5s;
 }
 
 .section-inicio__recuadro {
     position: relative;
     width: 100%;
-    min-height: 360px;
+    /*min-height: 600px;*/
+    min-height: clamp(460px,46vw,560px);
     /*background: #EAE7E1;*/
-    background: linear-gradient(to top, rgba(234,231,225,1) 45%, rgba(234,231,225,0.85) 100%);
-    transition: background-color .5s, opacity .5s;
+    /*background: linear-gradient(to top, rgba(234,231,225,1) 45%, rgba(234,231,225,0.85) 100%);*/
+    background: transparent;
     border-radius: 1rem;
     overflow: hidden;
-
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;   
+    
+    /*transition: background-color .5s, opacity .5s;*/
+    transition: border-radius .5s;
 }
 
 .section-inicio__recuadro {
@@ -348,25 +349,28 @@ main {
 
 .section-inicio__img-hero {
     object-fit: contain;
+    inset: 0;
     width: 100%;
-    max-height: 100%;
-    height: clamp(42.5rem, 10vw, 49.37rem);
+    height: 100%;
+    /*height: clamp(42.5rem, 10vw, 49.37rem);*/
     position: absolute;
-    object-position: bottom;
-    inset: 0;    
+    object-position: bottom center;   
     z-index: 1;
     
-    transition: filter .4s;
+    transition: transform .4s, filter .4s;
 }
-
+/* 1150px */
 @media (max-width: 1150px) {
-    .section-inicio__img {
-        background-color: transparent;
-        border-color: transparent;
-        box-shadow: none;
-        backdrop-filter: none;
+    .section-inicio {
+        grid-template-columns: 1fr 1.15fr;
+    }
 
-        padding:  0;
+    .section-inicio__img {
+        background-color: rgba(255,255,255,0.22);
+        border-color: rgba(255,255,255,0.4);
+        box-shadow: 0 8px 32px rgba(24,24,27,0.4);
+        backdrop-filter: blur(8px);
+        padding:  .5rem;
     }
     .section-inicio__recuadro {
         border-radius: 0;
@@ -377,15 +381,45 @@ main {
     }
 }
 
+/* 980px */
 @media (max-width: 980px) {
+    .section-inicio__img {
+        background-color: rgba(255,255,255,0.08);
+        border-color: rgba(255,255,255,0.15);
+        box-shadow: none;
+        backdrop-filter: blur(3px);
+        padding:  .2rem;
+    }
+
     .section-inicio__recuadro::before {
         opacity: .2;
     }
+
+    .section-inicio__img-hero {
+        
+        mask-image: linear-gradient(to bottom, black 92%, transparent 100%);
+    }
 }
 
+/* 920px */
 @media (max-width: 920px) {
+    .section-inicio__img {
+        background-color: transparent;
+        border-color: transparent;
+        backdrop-filter: blur(0px);
+        padding: 0;
+    }
+
+    .section-inicio__recuadro {
+        border-radius: 0;
+    }
+
     .section-inicio__recuadro::before {
         opacity: 0;
+    }
+
+    .section-inicio__img-hero {
+        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
     }
 }
 
