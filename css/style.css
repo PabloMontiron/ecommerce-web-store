@@ -362,15 +362,16 @@ main {
 /* 1150px */
 @media (max-width: 1150px) {
     .section-inicio {
-        grid-template-columns: 1fr 1.15fr;
+        grid-template-columns: 1fr 1fr;
+        
     }
 
     .section-inicio__img {
         background-color: rgba(255,255,255,0.22);
         border-color: rgba(255,255,255,0.4);
-        box-shadow: 0 8px 32px rgba(24,24,27,0.4);
+        box-shadow: 0 8px 32px rgba(24,24,27,0.04);
         backdrop-filter: blur(8px);
-        padding:  .5rem;
+        padding:  1rem;
     }
     .section-inicio__recuadro {
         border-radius: 0;
@@ -388,15 +389,13 @@ main {
         border-color: rgba(255,255,255,0.15);
         box-shadow: none;
         backdrop-filter: blur(3px);
-        padding:  .2rem;
     }
 
     .section-inicio__recuadro::before {
-        opacity: .2;
+        opacity: .4;
     }
 
     .section-inicio__img-hero {
-        
         mask-image: linear-gradient(to bottom, black 92%, transparent 100%);
     }
 }
@@ -407,7 +406,6 @@ main {
         background-color: transparent;
         border-color: transparent;
         backdrop-filter: blur(0px);
-        padding: 0;
     }
 
     .section-inicio__recuadro {
@@ -419,7 +417,7 @@ main {
     }
 
     .section-inicio__img-hero {
-        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
     }
 }
 
