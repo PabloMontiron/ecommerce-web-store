@@ -13,22 +13,28 @@
 </head>
 <body>
     <header class="header glass">
-        <!--revisar links-->
         <a class="header__logo" href="./index.html">REMETIENDA</a>
-        <nav class="nav">
+
+        <nav class="nav" id="nav-menu" aria-label="Navegacion principal">
             <ul class="nav__list">
                 <li class="nav__item">
-                    <a class="nav__link" href="/index.html">Inicio</a></li>
+                    <a class="nav__link nav__link--active" href="./index.html">Inicio</a></li>
                 <li class="nav__item">
                     <a class="nav__link" href="./pages/productos.html">Productos</a></li>
                 <li class="nav__item">
                     <a class="nav__link" href="./pages/contacto.html">Contacto</a></li>
                 <!--recordar que el span contiene en nro del contador-->
-                <li class="nav__item flex">
-                    <a class="nav__link nav__carrito" href="./pages/carrito.html">Carrito<span class="nav__contador" id="contador-carrito"></span></a>
-                </li>
             </ul>
         </nav>
+
+        <div class="header__acciones">
+            <a class="nav__link nav__carrito" href="./pages/carrito.html">
+                Carrito<span class="nav__contador" id="contador-carrito"></span>
+            </a>
+            <button class="header__menu-btn" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </header>
 
     <main>
@@ -65,7 +71,6 @@
                 </div>
             </div>
         </section>
-        <script src="./js/index.js" type="module"></script>
     </main>
 
     <footer class="footer glass">
@@ -75,6 +80,7 @@
             <li class="footer__item"><i class="fa-brands fa-facebook"></i>Facebook</li>
         </ul>
     </footer>
+    <script src="./js/index.js" type="module"></script>
 </body>
 </html>
 

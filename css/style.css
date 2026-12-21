@@ -187,20 +187,54 @@ main {
 */
 
 /* Header */
+/* deshabilitado hasta resoluciones < 768px */
+.header__menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 1.35rem;
+    color: #18181B;
+    cursor: pointer;
+    padding: .25rem;
+}
+/**/
+
+.header__acciones {
+    padding: 1rem 1.3rem;
+    border: 1px solid #000;
+    border-radius: 2rem;
+}
+
 .header {
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 5.5rem;
     margin-top: 1rem; 
     padding: 0 2rem;
+    background-color: rgba(255, 255, 255, 0.78);
 }
 
 .header__logo {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: #18181B;
     text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    /*padding: 1rem 1.3rem;
+    border: 1px solid #000;
+    border-radius: 2rem;*/
+    list-style: none;
 }
 
 .nav__list {
@@ -222,10 +256,41 @@ main {
     color: #9333EA;
 }
 
+/**/
+
+/* cuando este activa la clase el texto del esa cat del menu se muestra violeta */
+.nav__link--active {
+    position: relative;
+    color: #7C3AED;
+    font-weight: 600;
+}
+
+.nav__link--active::after {
+    content: "";
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #9333EA;
+}
+
+.header__acciones {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+/**/
+
+
 .nav__carrito {
     display: flex;
     align-items: center;
     gap: .5rem;
+    transition: color .2s, border-color .2s, box-shadow .2s;
 }
 
 .nav__contador {
@@ -235,11 +300,68 @@ main {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #A855F7;
+    /*background: #A855F7;*/
+    background: linear-gradient(135deg, #A855F7, #9333EA);
     font-size: .8rem;
     font-weight: 600;
     color: #FFFFFF;
 }
+
+/* TABLET (768px - 900px) */
+@media(max-width: 900px) {
+    .header {
+        height: 4.5rem;
+        padding: 0 1.25rem;
+    }
+
+    .header__logo {
+        font-size: 1.25rem;
+    }
+
+    /* pastilla central */
+    .nav {
+        margin: 0;
+        padding: .55rem 1.35rem;
+        border-radius: 1000px;
+        background-color: rgba(244,244,248,0.72);
+        border: 1px solid rgba(24, 24, 27, 0,08);
+        box-shadow: 
+            0 2px 8px rgba(24,24,27,0.04),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .nav__list {
+        gap: 1.35rem;
+    }
+
+    .nav__link {
+        font-size: .85rem;
+    }
+
+    /* pastilla carrito */
+    .nav__carrito {
+        padding: .32rem .38rem .32rem .95rem;
+        border-radius: 1000px;
+        background-color: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(24, 24, 27, 0,09);
+        box-shadow: 0 2px 8px rgba(24, 24, 7, 0.04),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .nav__carrito:hover {
+        background-color: rgba(147,51,234,0.25);
+        box-shadow: 0 4px 12px rgba(147, 51, 234, 0.1);
+    }
+
+    .nav__contador {
+        width: 22px;
+        height: 22px;
+        font-size: .75rem;
+    }
+}
+
+
+/**/
 
 .footer {
     display: flex;
