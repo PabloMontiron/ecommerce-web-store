@@ -14,15 +14,8 @@ body {
     flex-direction: column;
     min-height: 100vh;
     width: min(90%,1320px);
-    /*width: min(90%,1400px);*/
     margin: 0 auto;
     background-color: #F4F5F8;
-    /*background-image: 
-                radial-gradient(circle at 85% 15%, #A955F738 0%, transparent 45%),
-                radial-gradient(circle at 12% 55%, #22D3EE2E 0%, transparent 45%),
-                radial-gradient(circle at 50% 45%, #7a4aa714 0%, transparent 50%),
-                radial-gradient(circle at 88% 78%, #C084FC2E 0%, transparent 45%);
-    */
     background-image: 
         radial-gradient(circle at 14% 20%, rgba(34,211,238,0.24) 0%, transparent 45%),
         radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.24) 0%, transparent 45%),   
@@ -48,7 +41,6 @@ main {
     background-color: #FFFFFF73;
     backdrop-filter: blur(16px);
     border: 1.5px solid #FFFFFFCC;
-    /* ver radius */
     border-radius: 1rem;
     
     box-shadow: 0 8px 32px #18181B14,
@@ -187,28 +179,6 @@ main {
 */
 
 /* Header */
-/* deshabilitado hasta resoluciones < 768px */
-.header__menu-btn {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    font-size: 1.35rem;
-    color: #18181B;
-    cursor: pointer;
-    padding: .25rem;
-}
-/**/
-
-/*
-.header__acciones {
-    border-radius: 2rem;
-    padding: .8rem 2rem;
-    background-color: #f1f2f3cc;
-    border: 1px solid #E4E4EA;
-}
-*/
 
 .header {
     position: sticky;
@@ -230,22 +200,18 @@ main {
     text-decoration: none;
 }
 
-.nav {
+.nav,
+.nav__carrito {
     display: flex;
     align-items: center;
-    list-style: none;
-
-    padding: .5rem clamp(1.1rem, 2.4vw, 2rem);
-    
-    border-radius: 999px;
-    
+    height: clamp(2.8rem, 2.45rem + 0.65vw, 3.2rem);
+    padding: 0 clamp(1.1rem, 2.2vw, 2rem);   
+    border-radius: 999px;   
     background-color: #f1f2f3cc;
     border: 1px solid #E4E4EA;
-
     box-shadow: 
         0 2px 8px rgba(24, 24, 27, 0.04),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
 }
 
 .nav__list {
@@ -253,7 +219,6 @@ main {
     align-items: center;
     gap: clamp(1.25rem, 2.6vw, 2rem);
     list-style: none;
-    
 }
 
 .nav__link {
@@ -268,8 +233,6 @@ main {
     color: #9333EA;
 }
 
-/**/
-
 /* cuando este activa la clase el texto del esa cat del menu se muestra violeta */
 .nav__link--active {
     position: relative;
@@ -280,7 +243,7 @@ main {
 .nav__link--active::after {
     content: "";
     position: absolute;
-    bottom: -7px;
+    bottom: -5px;
     left: 50%;
     transform: translateX(-50%);
     width: 4px;
@@ -295,22 +258,8 @@ main {
     gap: .75rem;
 }
 
-/**/
-
-
 .nav__carrito {
-    display: flex;
-    align-items: center;
     gap: .5rem;
-
-    padding: .35rem .45rem .35ren clamp(.95rem, 1.8vw, 1.4rem);
-    border-radius: 999px;
-    background-color: #f1f2f3cc;
-    border: 1px solid #e4e4ea;
-    box-shadow:
-        0 2px 8px rgba(24, 24, 27, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
     transition: color .2s, border-color .2s, box-shadow .2s;
 }
 
@@ -326,62 +275,27 @@ main {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    /*background: #A855F7;*/
     background: linear-gradient(135deg, #A855F7, #9333EA);
     font-size: .8rem;
     font-weight: 600;
     color: #FFFFFF;
 }
 
-/* TABLET (768px - 900px) */
-@media(max-width: 900px) {
-    .header {
-        height: 4.5rem;
-        padding: 0 1.25rem;
-    }
-
-    .header__logo {
-        font-size: 1.25rem;
-    }
-
-    /* pastilla central */
-    .nav {
-        margin: 0;
-        border-radius: 1000px;
-        background-color: rgba(244,244,248,0.72);
-        border: 1px solid rgba(24, 24, 27, 0,08);
-        box-shadow: 
-            0 2px 8px rgba(24,24,27,0.04),
-            inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .nav__list {
-        gap: 1.35rem;
-    }
-
-    .nav__link {
-        font-size: .85rem;
-    }
-
-    /* pastilla carrito */
-    /*
-    .nav__carrito {
-        padding: .32rem .38rem .32rem .95rem;
-        border-radius: 1000px;
-        background-color: rgba(255, 255, 255, 0.75);
-        border: 1px solid rgba(24, 24, 27, 0,09);
-        box-shadow: 0 2px 8px rgba(24, 24, 7, 0.04),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    */
-
-    .nav__contador {
-        width: 22px;
-        height: 22px;
-        font-size: .75rem;
-    }
+/* deshabilitado hasta resoluciones < 768px */
+.header__menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 1.35rem;
+    color: #18181B;
+    cursor: pointer;
+    padding: .25rem;
 }
 
+/* TABLET (768px - 900px) 
+    - a desarrollar ahora - */
 
 /**/
 
@@ -422,8 +336,8 @@ main {
 .fa-brands.fa-instagram {
     margin-right: .5rem;
 }
-/*-----------------------*/
 
+/*-----------------------*/
 
 /* MAIN */
 section.section-inicio {
@@ -503,7 +417,6 @@ section.section-inicio {
         radial-gradient(circle at 20% 20%, rgba(244,114,182,0.25) 0%, transparent 5%);
 
     transition:  background-color .5s;
-
 }
 
 .section-inicio__img-hero {
@@ -540,10 +453,53 @@ section.section-inicio {
         width: 100%;
         align-items: center;
         text-align: center;
+        padding: clamp(2.2rem, 4vw, 3.2rem) clamp(1.5rem, 4vw, 3rem);
+        border-right: 1.5px solid #f3f3f3e6;
+        box-shadow: 0px 8px 32px #18181b14,
+                    inset 0 1px 1px #ffffffe6;  
     }
 
     .section-inicio__iconos {
         justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(1rem, 2.5vw, 1.8rem);
+        max-width: 420px;
+        font-size: clamp(.88rem, 1.2vw, .98rem);
+    }
+
+    .section-inicio .etiqueta {
+        font-size: clamp(.75rem, 1vw, .82rem);
+    }
+    
+    .section-inicio .titulo-ppal {
+        font-size: clamp(2.4rem, 5.5vw, 3.3rem);
+        padding-top: 1.75rem;
+        margin-top: .75rem;
+    }
+
+    .section-inicio .texto-descripcion {
+        font-size: clamp(.95rem, 1.4vw, 1.08rem);
+        margin-top: 1rem;
+        max-width: 44ch;
+    }
+
+    .section-inicio__btn {
+        font-size: clamp(.9rem, 1.2vw, 1rem);
+        margin: 1.8rem 0;
+    }
+
+    .section-inicio__iconos {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(1rem, 2.5vw, .98rem);
+    }
+
+    .section-inicio__caracteristica {
+        padding: .45rem 1rem;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.70);
+        border: 1px solid #E4E4EA;
+        box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
     }
 }
 
