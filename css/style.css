@@ -44,7 +44,7 @@ main {
     border-radius: 1rem;
     
     box-shadow: 0 8px 32px #18181B14,
-                inset 0 1px 1px#FFFFFFE6;
+                inset 0 1px 1px #FFFFFFE6;
 }
 
 /* Grid - columnas simetricas - Inicio y Contacto */
@@ -437,7 +437,7 @@ section.section-inicio {
     }
 }
 /*---------
-    < 900px                    
+    <= 900px                    
 /*--------*/
 @media(max-width: 900px) {
     
@@ -488,12 +488,6 @@ section.section-inicio {
         margin: 1.8rem 0;
     }
 
-    .section-inicio__iconos {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: clamp(1rem, 2.5vw, .98rem);
-    }
-
     .section-inicio__caracteristica {
         padding: .45rem 1rem;
         border-radius: 999px;
@@ -502,6 +496,79 @@ section.section-inicio {
         box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
     }
 }
+
+/* <= 768px */
+
+
+@media (max-width: 768px) {
+    body {
+        width: min(92%, 1320px);
+    }
+
+    .header {
+        height: 4.2rem;
+        padding: 0 1rem;
+    }
+
+    .header__logo {
+        font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+    }
+
+    .header__acciones {
+        gap: .5rem;
+    }
+
+    /* pastilla mas compacta - evita colision con el logo en 320/60px */
+    .nav__carrito {
+        height: 2.35rem;
+        padding: 0 .75rem;
+        font-size: .82rem;
+        gap: .4rem;
+    }
+
+    .nav__contador {
+        width: 20px;
+        height: 20px;
+        font-size: .7rem;
+    }
+
+    /* menu hamburguesa visible */
+    .header__menu-btn {
+        display: flex;
+        font-size: 1.3rem;
+    }
+
+    /* el nav muta de pastila horizontal a panel glass desplegable */
+    .nav {
+        position: absolute;
+        top: calc(100% + .75rem);
+        left: 0;
+        right: 0;
+        height: auto; /**/
+        padding: 1.25rem 1.5rem;
+        border-radius: 1rem;
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(20px);
+        border: 1.5px solid #ffffffcc;
+        box-shadow: 0 12px 32px rgba(24, 24, 27, 0.12);
+
+        /* estado: cerrado - animable */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity .25s, transform .25s, visibility .25s; /* ver que no quede cola de menu al cargar */
+    }
+
+    /* estado open - loactiva js */
+    .nav.nav--open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto; /* vuelve a habilitar la escucha de eventos de clic */
+    }
+}
+
 
 /* 
     -------------------------
