@@ -499,10 +499,10 @@ section.section-inicio {
 
 /* <= 768px */
 
-
 @media (max-width: 768px) {
     body {
         width: min(92%, 1320px);
+        min-width: 300px;
     }
 
     .header {
@@ -515,21 +515,24 @@ section.section-inicio {
     }
 
     .header__acciones {
-        gap: .5rem;
+        gap: 1rem;
     }
 
     /* pastilla mas compacta - evita colision con el logo en 320/60px */
     .nav__carrito {
-        height: 2.35rem;
-        padding: 0 .75rem;
-        font-size: .82rem;
-        gap: .4rem;
+        height: auto;
+
+        padding: clamp(.35rem, 1vw, .48rem) clamp(.75rem, 2.6vw, 1.15rem);
+        font-size: clamp(.8rem, 2.2vw, .88rem);
+        gap: .5rem;
     }
 
     .nav__contador {
         width: 20px;
         height: 20px;
         font-size: .7rem;
+        align-items: center;
+        text-align: center;
     }
 
     /* menu hamburguesa visible */
@@ -547,7 +550,7 @@ section.section-inicio {
         height: auto; /**/
         padding: 1.25rem 1.5rem;
         border-radius: 1rem;
-        background-color: rgba(255, 255, 255, 0.9);
+        background-color: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(20px);
         border: 1.5px solid #ffffffcc;
         box-shadow: 0 12px 32px rgba(24, 24, 27, 0.12);
@@ -555,9 +558,12 @@ section.section-inicio {
         /* estado: cerrado - animable */
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-10px);
+        transform: translateY(-1px);
         pointer-events: none;
-        transition: opacity .25s, transform .25s, visibility .25s; /* ver que no quede cola de menu al cargar */
+    }
+
+    .nav--animable {
+        transition: opacity .25s, transform .25s, visibility .25s; 
     }
 
     /* estado open - loactiva js */
@@ -566,6 +572,81 @@ section.section-inicio {
         visibility: visible;
         transform: translateY(0);
         pointer-events: auto; /* vuelve a habilitar la escucha de eventos de clic */
+    }
+
+    .nav__list {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch; /* por que width + stretch si stretch ya trabaja sobre el eje x ?*/
+        gap: 1rem;
+    }
+
+    .nav .nav__link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1rem;
+        padding: .25rem 0;
+    }
+
+    /* en el despleagable el pto activo pasa a la derecha con brillo suave*/
+    .nav__link--active::after {
+        position: static;
+        transform: none;
+        width: 8px;
+        height: 8px;
+        background-color: #9333ea;
+        box-shadow: 0 0 8px rgba(147, 51, 234, 0.55);
+    }
+
+    /* ajustes de hero en mobile */
+    section.section-inicio {
+        min-height: auto;
+    }
+
+    .section-inicio__info {
+        padding: 2rem 1.25rem;
+    }
+
+    .section-inicio .titulo-ppal {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+        padding-top: .5rem;
+        margin: .75rem 0;
+    }
+
+    .section-inicio .texto-descripcion  {
+        font-size: clamp(.8rem, 3.6vw, 1rem);
+        margin-top: .5rem;
+    }
+
+    .section-inicio__btn {
+        padding: .75rem 1.5rem;
+        font-size: .9rem;
+        margin: 1.5rem 0;
+    }
+
+    .section-inicio__iconos {
+        border-top: none;
+        padding-top: 0;
+        gap: .75rem;
+    }
+
+    .section-inicio__caracteristica {
+        font-size: .85rem;
+        padding: .45rem 1rem;
+    }
+
+    /* footes en columna para pantallas chicas */
+    .footer {
+        flex-direction: column;
+        gap: .6rem;
+        padding: 1.1rem;
+        text-align: center;
+    }
+
+    .footer__firma,
+    .footer__item {
+        font-size: .88rem;
     }
 }
 

@@ -10,3 +10,54 @@ export const actualizarContador = (carrito) => {
 export const mostrarMensaje = (texto) => {
     alert(texto);
 };
+
+export const toggleMenu = () => {
+    const btnMenu = document.getElementById("btn-menu");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (!btnMenu || !navMenu) return;
+
+    const icono = btnMenu.querySelector("i");
+
+    const cerrarMenu = () => {
+        navMenu.classList.remove("nav--open");
+        btnMenu.setAttribute("aria-expanded", "false");
+        btnMenu.setAttribute("aria-label", "Abrir menu");
+        icono.classList.replace("fa-xmark", "fa-bars");
+    }
+
+    btnMenu.addEventListener("click", () => {
+        navMenu.classList.add("nav--animable");
+        const estaAbierto = navMenu.classList.toggle("nav--open");
+
+        btnMenu.setAttribute("aria-expanded", String(estaAbierto));
+        btnMenu.setAttribute("aria-label", estaAbierto ? "Cerrar menú" : "Abrir menú");
+        
+        if (estaAbierto) {
+            icono.classList.replace("fa-bars", "fa-xmark");
+        } else {
+            icono.classList.replace("fa-xmark", "fa-bars");
+        }
+    });
+
+    // cierra al tocar cualquier enlace del menú
+    navMenu.querySelectorAll("nav__link").forEach((link) => {
+        link.addEventListener("click",cerrarMenu());
+    });
+
+    // cierra al tocar afuera del hader
+    document.addEventListener("click", (e) => {
+        if (navMenu.classList.contains("nav--open") && !e.target.closest(".header")) {
+            cerrarMenu();
+        };
+    })
+
+    // si vuelve a tablet/desktop,  resetea el estado y quita la transicion para evitar detellos
+    Window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            cerrarMenu();
+            navMenu.classList.remove("nav--animable");
+        }
+    });
+
+};
