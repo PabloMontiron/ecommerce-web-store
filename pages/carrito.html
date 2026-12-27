@@ -13,21 +13,30 @@
 <title>Carrito</title>
 </head>
 <body>
-    <header class="header glass">
+     <header class="header glass">
         <a class="header__logo" href="../index.html">REMETIENDA</a>
-        <nav class="nav">
+
+        <nav class="nav" id="nav-menu" aria-label="Navegacion principal">
             <ul class="nav__list">
                 <li class="nav__item">
                     <a class="nav__link" href="../index.html">Inicio</a></li>
+                    <!-- nav__link--active -->
                 <li class="nav__item">
                     <a class="nav__link" href="./productos.html">Productos</a></li>
                 <li class="nav__item">
                     <a class="nav__link" href="./contacto.html">Contacto</a></li>
-                <li class="nav__item flex">
-                    <a class="nav__link nav__carrito" href="./carrito.html">Carrito<span class="nav__contador" id="contador-carrito"></span></a>
-                </li>
+                <!--recordar que el span contiene en nro del contador-->
             </ul>
         </nav>
+
+        <div class="header__acciones">
+            <a class="nav__link nav__carrito" href="./carrito.html">
+                Carrito<span class="nav__contador" id="contador-carrito"></span>
+            </a>
+            <button class="header__menu-btn" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
     </header>
     
     <main>

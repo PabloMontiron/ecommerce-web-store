@@ -2,7 +2,7 @@ export const actualizarContador = (carrito) => {
     const contador = document.getElementById("contador-carrito");
     if (contador) {
         // agregar condicon con cero
-        const cantUnidades = carrito.reduce(((acum,item) => acum + item.cantidad || 1) ,0);
+        const cantUnidades = carrito.reduce((acum,item) => acum + (item.cantidad || 1) ,0);
         contador.textContent = cantUnidades;
     }
 };
@@ -41,8 +41,8 @@ export const toggleMenu = () => {
     });
 
     // cierra al tocar cualquier enlace del menú
-    navMenu.querySelectorAll("nav__link").forEach((link) => {
-        link.addEventListener("click",cerrarMenu());
+    navMenu.querySelectorAll(".nav__link").forEach((link) => {
+        link.addEventListener("click",cerrarMenu);
     });
 
     // cierra al tocar afuera del hader
@@ -53,7 +53,7 @@ export const toggleMenu = () => {
     })
 
     // si vuelve a tablet/desktop,  resetea el estado y quita la transicion para evitar detellos
-    Window.addEventListener("resize", () => {
+    window.addEventListener("resize", () => {
         if (window.innerWidth > 768) {
             cerrarMenu();
             navMenu.classList.remove("nav--animable");
@@ -61,3 +61,23 @@ export const toggleMenu = () => {
     });
 
 };
+
+export const paginaActiva = () => {
+
+    const rutaActual = window.location.pathname;
+    const navMenu = document.getElementById("nav-menu");
+
+    if (!navMenu) return;
+
+    const enlaces = navMenu.querySelectorAll(".nav__link");
+
+    enlaces.forEach((link) => {
+        if (link.pathname === rutaActual || (rutaActual.endsWith("/") && link.
+        pathname.endsWith("index.html"))) {
+            link.classList.add("nav__link--active");
+            link.setAttribute("aria-current", "page");
+        }
+    })
+
+}
+

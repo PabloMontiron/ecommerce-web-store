@@ -1,6 +1,6 @@
 import { eliminarCarritoStorage, obtenerCarrito } from "./storage.js";
 import { eliminarProducto, vaciarCarrito, actualizarCantidad, calcularTotal } from "./funcionesCarrito.js";
-import { actualizarContador } from "./ui.js";
+import { actualizarContador, paginaActiva } from "./ui.js";
 
 const renderizarCarrito = () => {
     const carrito = obtenerCarrito();
@@ -150,5 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
             renderizarCarrito();
         });
     }
+    paginaActiva();
 });
 

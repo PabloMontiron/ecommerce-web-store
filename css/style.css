@@ -508,6 +508,8 @@ section.section-inicio {
     .header {
         height: 4.2rem;
         padding: 0 1rem;
+        background: #fffffffc;
+        
     }
 
     .header__logo {
@@ -516,6 +518,7 @@ section.section-inicio {
 
     .header__acciones {
         gap: 1rem;
+        
     }
 
     /* pastilla mas compacta - evita colision con el logo en 320/60px */
@@ -531,8 +534,9 @@ section.section-inicio {
         width: 20px;
         height: 20px;
         font-size: .7rem;
+        display: inline-flex;
+        justify-content: center;
         align-items: center;
-        text-align: center;
     }
 
     /* menu hamburguesa visible */
@@ -560,10 +564,12 @@ section.section-inicio {
         visibility: hidden;
         transform: translateY(-1px);
         pointer-events: none;
+        
     }
 
     .nav--animable {
-        transition: opacity .25s, transform .25s, visibility .25s; 
+        transition: opacity .15s ease-in, transform .25s ease-out, visibility .25s ease-out;
+        
     }
 
     /* estado open - loactiva js */
@@ -572,6 +578,9 @@ section.section-inicio {
         visibility: visible;
         transform: translateY(0);
         pointer-events: auto; /* vuelve a habilitar la escucha de eventos de clic */
+
+        background: #fffffffc;
+        
     }
 
     .nav__list {
