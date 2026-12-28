@@ -81,3 +81,20 @@ export const paginaActiva = () => {
 
 }
 
+export const activarScrollHeader = () => {
+    const header = document.getElementById("header");
+
+    if (!header) return;
+    const actualizarHeader = () => {
+        header.classList.toggle("header--scrolled", window.scrollY > 10);
+    }
+
+    actualizarHeader();
+    window.addEventListener("scroll", actualizarHeader, {passive: true});
+}
+
+export const inicializarHeader = () => {
+    toggleMenu();
+    paginaActiva();
+    activarScrollHeader();
+}
