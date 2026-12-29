@@ -202,14 +202,15 @@ main {
         border-radius .3s ease,
         background-color .35s ease,
         box-shadow .3s ease,
-        border-color .3s ease;
+        border-color .3s ease,
+        top .4s ease-out;
 }
 
 .header.header--scrolled {
-    /*top: .6rem;*/
+    top: 0rem;
     width: 97%;
     border-radius: 2rem;
-    background-color: rgba(255, 255, 255, 0.88);
+    background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(22px) saturate(160%);
     border-color: rgba(255, 255, 255, 0.95);
     box-shadow: 
@@ -536,6 +537,16 @@ section.section-inicio {
         padding: 0 1rem;
         background: #fffffffc;
         
+    }
+
+    .header.header--scrolled {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-color: rgba(255, 255, 255, 0.95);
+        border-radius: 1.5rem;
+        box-shadow: 
+            0 14px 32px -6px rgba(24, 24, 27, 0.14),
+            0 6px 18px -4px rgba(147, 51, 234, 0.10),
+            inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
 
     .header__logo {
