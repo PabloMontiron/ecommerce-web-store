@@ -3,7 +3,6 @@ import { actualizarContador, inicializarHeader, actualizarAnioFooter} from "./ui
 
 document.addEventListener("DOMContentLoaded", () => {
     const carrito = obtenerCarrito();
-    // actualiza por el length del carrito
     actualizarContador(carrito);
     inicializarHeader();
     actualizarAnioFooter();

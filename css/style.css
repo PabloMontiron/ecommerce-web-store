@@ -691,6 +691,10 @@ section.section-inicio {
         padding: .45rem 1rem;
     }
 
+    /*
+        CONTACTO
+    */
+
     /* footes en columna para pantallas chicas */
     .footer {
         flex-direction: column;
@@ -781,10 +785,13 @@ section.section-inicio {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    margin-top: 1.5rem;
-    border-top: 1px solid #1818181A;
-    padding-top: 1.5rem;
+    gap: 1.25rem;
+}
+
+.section-contacto__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .section-contacto__item i {
@@ -848,6 +855,16 @@ section.section-inicio {
     box-shadow: inset 0 1px 1px #FFFFFFCC;
     letter-spacing: 1.1px;
 }
+
+@media (max-width: 500px) {
+
+    
+.section-contacto__info,
+.section-contacto__form {
+    padding: 1.5rem;
+}
+
+} 
 
 /* 
     -------
