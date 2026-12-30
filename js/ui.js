@@ -14,6 +14,9 @@ export const mostrarMensaje = (texto) => {
 export const toggleMenu = () => {
     const btnMenu = document.getElementById("btn-menu");
     const navMenu = document.getElementById("nav-menu");
+    
+    // liena nueva
+    const header = document.getElementById("header");
 
     if (!btnMenu || !navMenu) return;
 
@@ -47,10 +50,25 @@ export const toggleMenu = () => {
 
     // cierra al tocar afuera del hader
     document.addEventListener("click", (e) => {
-        if (navMenu.classList.contains("nav--open") && !e.target.closest(".header")) {
+        if (navMenu.classList.contains("nav--open") && !e.target.closest(".header")) { // ver mejor .closest en este contexto
             cerrarMenu();
         };
     })
+
+
+
+
+    // bloque nuevo -- cierra si toca en la propia barra del header  -- funciona mal de momento
+    document.addEventListener("click", (e) => {
+        if (header.classList.contains("nav--open") && !e.target.closest(".header")) {
+            cerrarMenu();
+        };
+    })
+    
+
+
+
+
 
     // si vuelve a tablet/desktop,  resetea el estado y quita la transicion para evitar detellos
     window.addEventListener("resize", () => {
@@ -91,6 +109,18 @@ export const activarScrollHeader = () => {
 
     actualizarHeader();
     window.addEventListener("scroll", actualizarHeader, {passive: true});
+}
+
+
+export const actualizarAnioFooter = () => {
+    const fecha = document.getElementById("anio-act");
+
+    if (!fecha) return;
+
+    const fechaAct = new Date();
+
+    fecha.textContent = fechaAct.getFullYear(); 
+    
 }
 
 export const inicializarHeader = () => {

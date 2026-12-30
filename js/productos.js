@@ -1,6 +1,6 @@
 import { agregarAlCarrito } from "./funcionesCarrito.js";
 import { obtenerCarrito } from "./storage.js";
-import { actualizarContador,inicializarHeader } from "./ui.js";
+import { actualizarContador,inicializarHeader,actualizarAnioFooter } from "./ui.js";
 
 const renderizarProductos = () => {
     const productos = document.getElementById("section-cards");
@@ -59,4 +59,5 @@ document.addEventListener("DOMContentLoaded", () => {
     actualizarContador(carrito);
     renderizarProductos();
     inicializarHeader();
+    actualizarAnioFooter();
 });
