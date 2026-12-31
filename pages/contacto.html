@@ -49,7 +49,7 @@
                     <span class="texto-gradiente">CON VOS.</span>
                 </h3>
                 
-                <p class="section-descripcion">¿Tenés dudas sobre talles, envíos o pedidos? Escribinos y te respondemos a la brevedad.</p>
+                <p class="texto-descripcion">¿Tenés dudas sobre talles, envíos o pedidos? Escribinos y te respondemos a la brevedad.</p>
                 <!---->
                 <div class="section-contacto__iconos">
                     <div class="section-contacto__item">
@@ -80,17 +80,18 @@
             <!-- SEGUIR DESDE ACA --><!-- SEGUIR DESDE ACA --><!-- SEGUIR DESDE ACA -->
             <div class="section-contacto__form glass">
                 <form class="form" id="form-contacto" action="#" method="POST">
-                    <p class="form__text-top">Envianos un mensaje</p>
-                    <label for="nombre"></label>
+                    <h2 class="form__text-top">Envianos un mensaje</h2>
+                    
+                    <label class="sr-only" for="nombre">Nombre</label>
                     <input class="form__input" type="text" id="nombre" name="nombre" placeholder="Nombre" required>
                     
-                    <label for="email"></label>
+                    <label class="sr-only" for="email">Email</label>
                     <input class="form__input" type="email" id="email" name="email" placeholder="Email" required>
                     
-                    <label for="asunto"></label>
+                    <label class="sr-only" for="asunto">Asunto</label>
                     <input class="form__input" type="text" id="asunto" name="asunto" placeholder="Asunto" required>
                     
-                    <label for="mensaje"></label>
+                    <label class="sr-only" for="mensaje">Mensaje</label>
                     <textarea class="form__txt-area" id="mensaje" name="mensaje" placeholder="Mensaje" rows="7" maxlength="250"></textarea>
                     
                     <button type="submit" class="btn btn--full-width">Enviar mensaje</button>

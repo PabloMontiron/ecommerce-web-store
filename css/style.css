@@ -772,7 +772,7 @@ section.section-inicio {
 
 .section-contacto__info,
 .section-contacto__form {
-    padding: 3rem;
+    padding: clamp(1.5rem, 3vw, 3rem);
 }
 
 .section-contacto__info {
@@ -781,32 +781,92 @@ section.section-inicio {
     align-items: flex-start;
 }
 
+
+
+/* lo cambia */
 .section-contacto__iconos {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(24, 24, 27, 0.08);
 }
 
+
+
+
+
+/* lo cambia */
 .section-contacto__item {
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 
-.section-contacto__item i {
-    color: #A855F7;
-    width: 1.25rem;
-    font-size: 1.2rem;
-    text-align: center;
+
+
+
+/* lo cambia */
+.section-contacto__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: rgba(147, 52, 234, 0.12);
+    color: #9333EA;
+    font-size: 1.1rem;
 }
 
+
+
+/* lo cambia */
+.section-contacto__datos {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+}
+
+
+
+/* lo cambia */
+.section-contacto__dato-titulo {
+    font-size: .95rem;
+    font-weight: 600;
+    color: #18181b;
+}
+
+
+
+
+/* lo cambia */
 .section-contacto__dato-texto {
-    font-size: 1rem;
-    color: #3F3F46;
+    font-size: .9rem;
+    color: #52525b;
+    word-break: break-word;
 }
 
-/* INPUTS */
+
+
+/* INPUTS - FORMULARIO */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* lo cambia */
 .form {
     display: flex;
     flex-direction: column;
@@ -814,6 +874,19 @@ section.section-inicio {
     height: 100%;
 }
 
+
+/* lo cambia */
+.form__text-top {
+    padding-top: .3rem;
+    font-size: .9rem;
+    font-weight: 400;
+    color: #202020b6;
+    margin-bottom: .25rem;
+}
+
+
+
+/* lo cambia */
 .form__input,
 .form__txt-area {
     width: 100%;
@@ -822,7 +895,7 @@ section.section-inicio {
     font-size: 1rem;
     color: #18181B;
     background: #FFFFFF80;
-    transition: border-color .3, box-shadow .3s, background .3s;
+    transition: border-color .4s ease-in, box-shadow .3s, background .3s;
 }
 
 .form__input {
@@ -832,39 +905,20 @@ section.section-inicio {
 .form__txt-area {
     border-radius: 1rem;
     resize: none;
+    flex-grow: 1;
 }
 
 .form__input:focus,
 .form__txt-area:focus {
     outline: none;
     background: #FFFFFF;
-    color: #18181B;
-    box-shadow: 0 0 0 3px #18181B14;
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12);
 }
 
-.section-contacto__btn {
-    padding: 1rem 3rem;
-    border-radius: 2rem;
-    cursor: pointer;
-    background: #FFFFFF73;
-    color: #5C4bC9AA;
-    font-weight: 400;
-    font-size: 1rem;
-    backdrop-filter: blur(10px);
-    border: 1.5px solid #A858F74D;
-    box-shadow: inset 0 1px 1px #FFFFFFCC;
-    letter-spacing: 1.1px;
-}
 
-@media (max-width: 500px) {
 
-    
-.section-contacto__info,
-.section-contacto__form {
-    padding: 1.5rem;
-}
 
-} 
+
 
 /* 
     -------
@@ -901,7 +955,7 @@ section.section-inicio {
 .section-carrito__titulo,
 .section-carrito__resumen-titulo {
     font-size: 1.8rem;
-    font-weight: 1rem;
+    font-weight: 700;
     line-height: 1.15rem;
     color: #18181B;
 }
